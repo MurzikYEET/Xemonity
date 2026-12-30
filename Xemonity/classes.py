@@ -1,3 +1,4 @@
+from sys import maxsize
 from time import sleep as delay
 try:from .methods import *
 except:from methods import *
@@ -224,7 +225,8 @@ class Inputbox(XUIL_Element):
             print_title(self.uilist.title+" > "+self.name,support_colorama)
             resized_desc = self.desc.split("\n")[:terminal_height()]
             for i in resized_desc:print(i)
-            self.stdout = input(self.name + " >> ")
+            try:self.stdout = input(self.name + " >> ")
+            except KeyboardInterrupt:pass
     def render(self):
         print(self.name + " >> " + self.stdout)
 
@@ -246,3 +248,25 @@ class Dropdown(XUIL_Element):
             print(self.name+" :: CANCELED")
             return
         print(self.name+" :: "+self.elements[self.stdout])
+
+class Counter(XUIL_Element):
+    def __init__(self, realname, name="Counter", default=0, mini=(-maxsize-1), maxi=maxsize):
+        """Slider without slider :)"""
+        super().__init__(realname, name)
+        self.mini = mini
+        self.maxi = maxi
+        self.stdout = default
+    def when_acted(self, action):
+        match action:
+            case "ENTER":
+                try:
+                    a = int(input(self.name+" : "))
+                    a = clamp(a,self.mini,self.maxi)
+                    self.stdout = a
+                except ValueError:pass
+            case "LEFT":
+                if self.stdout > self.mini:self.stdout -= 1
+            case "RIGHT":
+                if self.stdout < self.maxi:self.stdout += 1
+    def render(self):
+        print(self.name+"  <- " + str(self.stdout) + " ->")

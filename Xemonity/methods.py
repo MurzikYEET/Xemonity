@@ -73,6 +73,11 @@ def print_title(message:str,colorwrite=False,background=colorama.Back.WHITE,fore
     else:
         print(message)    
 
+def clamp(value, min_val, max_val):
+    if value > max_val:return max_val
+    elif value < min_val:return min_val
+    else: return value
+
 def min(minval,x):return x if x > minval else minval
 def is_windows():return os.name == "nt"
 def terminal_width():return os.get_terminal_size().columns

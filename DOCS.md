@@ -63,7 +63,7 @@ class Slider(
  step: int = 1
 )
 ```
-Default slider.\ `mini` is miniman value.\ `default` is standart.\ `maxi` is maximal value.\ `step` is count of steps, made when pressed `LEFT` or `RIGHT`
+Default slider.\ `mini` is minimal value.\ `default` is standart.\ `maxi` is maximal value.\ `step` is count of steps, made when pressed `LEFT` or `RIGHT`
 ### `Inputbox`
 ```python
 class Inputbox(

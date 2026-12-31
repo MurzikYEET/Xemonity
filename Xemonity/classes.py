@@ -9,7 +9,7 @@ try:
 except:
     support_colorama = False
 
-class XemonityAM:
+class XmntLegacyMenu:
     def __init__(self,elements:list,title:str,append_cancel=True):
         """Old class for list of texts"""
         self.cursor = 0
@@ -49,7 +49,7 @@ class XemonityAM:
         except:
             close_alt_screen()
             return ":CANCELED"
-XmntLegacyMenu = XemonityAM #alias for XemonityAM legacy class
+XemonityAM = XmntLegacyMenu #alias for compactability
 
 class XmntUIList:
     def __init__(self,title=""):
@@ -81,9 +81,10 @@ class XmntUIList:
         for i in elements:
             self.connect_element(i)
     def out_of(self):
-        """Stop XmntUIList.show_sync()"""
+        """Stop XmntUIList.show_sync() after 1 iteration"""
         self._breakme = True
     def update_screen(self):
+        """Redrawing elements"""
         clear_screen()
         if support_colorama:
             print(colorama.Back.WHITE+colorama.Fore.BLACK+
@@ -146,7 +147,10 @@ class XmntUIList:
         clear_screen()
         close_alt_screen()
         return to_out
+    
 
+
+#region `XmntUIList` elements
 class XUIL_Element:
     def __init__(self,realname,name="XmntUIList template"):
         """Main class for all UI elements"""
@@ -270,3 +274,4 @@ class Counter(XUIL_Element):
                 if self.stdout < self.maxi:self.stdout += 1
     def render(self):
         print(self.name+"  <- " + str(self.stdout) + " ->")
+#endregion
